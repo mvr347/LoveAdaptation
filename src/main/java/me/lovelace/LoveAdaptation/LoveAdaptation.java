@@ -46,6 +46,10 @@ public class LoveAdaptation extends JavaPlugin {
         // Initialize managers
         PluginManager.getInstance().initialize(this);
 
+        // Public API for sibling plugins (LoveBrew elixir, LoveContracts bestiary reward)
+        getServer().getServicesManager().register(me.lovelace.LoveAdaptation.api.LoveAdaptationAPI.class,
+                new me.lovelace.LoveAdaptation.api.LoveAdaptationAPIImpl(), this, org.bukkit.plugin.ServicePriority.Normal);
+
         // Register listeners
         getServer().getPluginManager().registerEvents(new PlayerListener(), this);
         getServer().getPluginManager().registerEvents(new AdaptationMenuListener(this), this);
@@ -91,6 +95,7 @@ public class LoveAdaptation extends JavaPlugin {
     @Override
     public void onDisable() {
         HandlerList.unregisterAll(this);
+        getServer().getServicesManager().unregisterAll(this);
         if (adaptationTask != null) {
             adaptationTask.cancel();
         }

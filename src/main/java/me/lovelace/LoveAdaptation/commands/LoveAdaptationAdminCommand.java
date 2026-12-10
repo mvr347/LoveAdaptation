@@ -1,6 +1,7 @@
 package me.lovelace.LoveAdaptation.commands;
 
 import me.lovelace.LoveAdaptation.LoveAdaptation;
+import me.lovelace.LoveAdaptation.integration.BrewBridge;
 import me.lovelace.LoveAdaptation.managers.PluginManager;
 import me.lovelace.LoveAdaptation.models.AdaptationData;
 import me.lovelace.LoveAdaptation.models.AdaptationType;
@@ -148,7 +149,7 @@ public class LoveAdaptationAdminCommand implements CommandExecutor, TabCompleter
         String prefix = plugin.getConfig().getString("lang.prefix", "<gradient:#00E5FF:#1DE9B6><bold>Адаптации</bold></gradient> <dark_gray>»</dark_gray> ");
 
         if (args.length < 3) {
-            sender.sendMessage(Utils.color(prefix + "&cИспользование: /loveadaptationadmin givepotion <player> <1|2>"));
+            sender.sendMessage(Utils.color(prefix + "&cИспользование: /loveadaptationadmin givepotion <player> <1|2> [звёзды 0-5]"));
             return;
         }
 
@@ -170,7 +171,21 @@ public class LoveAdaptationAdminCommand implements CommandExecutor, TabCompleter
             return;
         }
 
-        ItemStack potion = PluginManager.getInstance().getPotionManager().createAdaptationPotion(level);
+        // With a stars argument the elixir is handed out as the LoveBrew drink (the current form of the potion);
+        // without it, or without LoveBrew, the old PDC potion is given exactly as before.
+        ItemStack potion = null;
+        if (args.length >= 4) {
+            int stars = BrewBridge.parseStars(args[3]);
+            if (stars < 0) {
+                sender.sendMessage(Utils.color(prefix + "&cКачество — число от 0 до 5."));
+                return;
+            }
+            potion = BrewBridge.createElixir(level, stars);
+            if (potion == null) {
+                sender.sendMessage(Utils.color(prefix + "&cLoveBrew недоступен или не знает рецепт: выдаю обычное зелье."));
+            }
+        }
+        if (potion == null) potion = PluginManager.getInstance().getPotionManager().createAdaptationPotion(level);
         target.getInventory().addItem(potion);
 
         sender.sendMessage(Utils.color(prefix + "&aВыдали зелье адаптации уровня " + level + " игроку " + target.getName()));
@@ -253,6 +268,11 @@ public class LoveAdaptationAdminCommand implements CommandExecutor, TabCompleter
 
         if (args.length == 3 && (args[0].equalsIgnoreCase("givepotion") || args[0].equalsIgnoreCase("выдатьзелье"))) {
             completions.addAll(Arrays.asList("1", "2"));
+            return completions;
+        }
+
+        if (args.length == 4 && (args[0].equalsIgnoreCase("givepotion") || args[0].equalsIgnoreCase("выдатьзелье"))) {
+            completions.addAll(Arrays.asList("3", "4", "5"));
             return completions;
         }
 
