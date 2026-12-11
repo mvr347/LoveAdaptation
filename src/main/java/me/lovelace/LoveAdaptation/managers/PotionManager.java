@@ -59,13 +59,28 @@ public class PotionManager {
         return level != null ? level : 0;
     }
 
-    public void applyAdaptationPotion(Player player, int level) {
-        PlayerData data = PluginManager.getInstance().getAdaptationManager().getPlayerData(player.getUniqueId());
-        if (data == null) return;
-
-        int seconds = level == 2 ? 
+    /** Configured duration of the legacy potion of this level, seconds. */
+    public int defaultDurationSeconds(int level) {
+        return level == 2 ?
                 plugin.getConfig().getInt("potions.adaptation_potion_ii.duration_seconds", 120) :
                 plugin.getConfig().getInt("potions.adaptation_potion_i.duration_seconds", 60);
+    }
+
+    public void applyAdaptationPotion(Player player, int level) {
+        applyAdaptationPotion(player, level, 0);
+    }
+
+    /**
+     * Applies the potion effect for {@code durationSeconds} (a non-positive value means the configured default of the level).
+     * Used by LoveBrew, whose elixir lasts longer or shorter by its stars.
+     *
+     * @return false when the player's data is not loaded (nothing applied)
+     */
+    public boolean applyAdaptationPotion(Player player, int level, int durationSeconds) {
+        PlayerData data = PluginManager.getInstance().getAdaptationManager().getPlayerData(player.getUniqueId());
+        if (data == null) return false;
+
+        int seconds = durationSeconds > 0 ? durationSeconds : defaultDurationSeconds(level);
 
         long expiresAt = System.currentTimeMillis() + (seconds * 1000L);
         data.setPotionExpiresAt(expiresAt);
@@ -78,5 +93,6 @@ public class PotionManager {
 
         Utils.sendMessage(player, plugin.getConfig().getString("lang.prefix", "") + msg);
         Utils.playSound(player, "BLOCK_BEACON_ACTIVATE", 1.0f, 1.2f);
+        return true;
     }
 }

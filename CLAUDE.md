@@ -1,0 +1,8 @@
+# LoveAdaptation — заметки для Claude
+
+- **Зелье адаптации переехало в LoveBrew (2026-12-10)**: рецепты `adaptation_elixir` (I) и `adaptation_elixir_ii` (II) варятся там, длительность по звёздам
+  (`adaptation.duration-by-stars` в LoveBrew). Здесь остался публичный `LoveAdaptationAPI` (ServicesManager) и СТАРОЕ PDC-зелье `adaptation_potion`:
+  его не удалять, у игроков могут лежать такие предметы, а `/loveadaptationadmin givepotion <игрок> <1|2>` без звёзд выдаёт именно его.
+- Сторонние плагины зовут API рефлексией (нет жёсткой зависимости). Новые методы API — только дописывать в конец и не менять сигнатуры.
+- `PotionManager#applyAdaptationPotion(player, level, seconds)` возвращает `false`, если данные игрока ещё не загружены: вызывающий обязан не тратить предмет.
+- Ветка по умолчанию — `main`. `lovecore-api` в `pom.xml` — `main-SNAPSHOT` (нужен `BypassService`; в этом плагине bypass не используется).
