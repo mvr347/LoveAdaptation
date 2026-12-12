@@ -213,20 +213,21 @@ public class PlayerListener implements Listener {
         if (event.getFoodLevel() < player.getFoodLevel()) { // Hunger decreasing
             double modifier = 1.0;
 
+            // The potion switches EVERY adaptation on at mastery, so both hunger rules apply and the stronger one wins
+            // (before, the TRAVEL branch shadowed WATER and the potion never gave the water saving).
+            org.bukkit.configuration.file.FileConfiguration cfg = PluginManager.getInstance().getPlugin().getConfig();
             if (potionActive || active == AdaptationType.TRAVEL) {
                 AdaptationData travelData = data.getAdaptationData(AdaptationType.TRAVEL);
                 boolean isMastery = potionActive || (travelData != null && travelData.getProgressPercent() >= 90.0);
                 modifier = isMastery
-                        ? PluginManager.getInstance().getPlugin().getConfig()
-                                .getDouble("adaptations.travel.hunger_modifier_bonus", 0.5)
-                        : PluginManager.getInstance().getPlugin().getConfig()
-                                .getDouble("adaptations.travel.hunger_modifier_base", 0.7);
-            } else if (active == AdaptationType.WATER) {
+                        ? cfg.getDouble("adaptations.travel.hunger_modifier_bonus", 0.5)
+                        : cfg.getDouble("adaptations.travel.hunger_modifier_base", 0.7);
+            }
+            if (potionActive || active == AdaptationType.WATER) {
                 AdaptationData waterData = data.getAdaptationData(AdaptationType.WATER);
-                boolean isMastery = waterData != null && waterData.getProgressPercent() >= 90.0;
+                boolean isMastery = potionActive || (waterData != null && waterData.getProgressPercent() >= 90.0);
                 if (isMastery) {
-                    modifier = PluginManager.getInstance().getPlugin().getConfig()
-                            .getDouble("adaptations.water.hunger_modifier_bonus", 0.9);
+                    modifier = Math.min(modifier, cfg.getDouble("adaptations.water.hunger_modifier_bonus", 0.9));
                 }
             }
 
