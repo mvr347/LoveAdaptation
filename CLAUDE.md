@@ -9,3 +9,7 @@
 - **Зелье адаптации = ВСЕ адаптации на мастерстве, а не только их эффекты (2026-12-12).** В `onFoodLevelChange` ветка TRAVEL стояла в `if/else if` перед WATER, поэтому с зельём экономия голода
   воды не применялась никогда. Теперь обе ветки независимы, выигрывает меньший множитель. Новая механика адаптации обязана проверять `data.isPotionActive()` рядом с `getCurrentAdaptation()`:
   `grep "getCurrentAdaptation() ==\|active == AdaptationType"` должен находить рядом `potionActive`.
+
+- **Взаимного softdepend с LoveBrewing нет (2026-12-17, Soulshale предупреждал о цикле загрузки).** У LoveAdaptation и LoveBrewing `softdepend` указывал друг на друга. Оба моста (`BrewBridge`, `AdaptationBridge` в LoveBrewing) ищут соседа
+  `getPlugin(...)` в момент вызова (команда, потребление зелья), а не в `onEnable`, поэтому порядок загрузки им не нужен: у LoveAdaptation `LoveBrewing` из `softdepend` убран, у LoveBrewing `LoveAdaptation` оставлен.
+  Любая новая связь с соседом рефлексией - только лениво, и в `softdepend` не писать плагин, который уже ссылается на нас. Остальные цепочки из лога («Circular dependency» у пяти плагинов) этим не доказаны: нужна точная строка из лога.
