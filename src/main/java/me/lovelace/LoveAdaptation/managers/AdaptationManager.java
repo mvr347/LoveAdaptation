@@ -426,7 +426,12 @@ public class AdaptationManager {
     /** Drops the attribute bonuses other plugins granted through PassiveBuffSource (plugin shutdown). */
     public void clearExternalBuffs() {
         ExternalBuffs buffs = externalBuffs();
-        for (Player player : org.bukkit.Bukkit.getOnlinePlayers()) buffs.clear(player);
+        try {
+            for (Player player : org.bukkit.Bukkit.getOnlinePlayers()) buffs.clear(player);
+        } catch (IllegalStateException ex) {
+            // External modifiers are transient; if the host rejects attribute writes during shutdown, still proceed to save player data.
+            plugin.getLogger().warning("Skipped external attribute cleanup on disable (" + ex.getMessage() + ").");
+        }
     }
 
     private ExternalBuffs externalBuffs() {
