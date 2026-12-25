@@ -17,7 +17,7 @@ import org.bukkit.entity.Player;
  * dependency.
  */
 public final class ItemsAdderTitles {
-    private static final Pattern IMAGE = Pattern.compile("%(?:img|ia)_([a-zA-Z0-9_:.-]+)%");
+    private static final Pattern IMAGE = Pattern.compile("%(?:img|ia)_([a-zA-Z0-9_./:-]+)%");
     private static final MiniMessage MINI = MiniMessage.miniMessage();
 
     private ItemsAdderTitles() {}
@@ -88,6 +88,10 @@ public final class ItemsAdderTitles {
     }
 
     private static String resolve(Player viewer, String token) {
+        if (OwnContent.active()) {
+            String own = OwnContent.glyphs(token);
+            return own.equals(token) ? null : own;
+        }
         var itemsAdder = Bukkit.getPluginManager().getPlugin("ItemsAdder");
         if (itemsAdder == null || !itemsAdder.isEnabled()) return null;
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {

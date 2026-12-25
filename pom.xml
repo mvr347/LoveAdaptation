@@ -55,7 +55,7 @@
         <dependency>
             <groupId>com.github.mvr347.LoveCore</groupId>
             <artifactId>lovecore-api</artifactId>
-            <version>main-SNAPSHOT</version>
+            <version>ecbcf1b</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
