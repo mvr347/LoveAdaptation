@@ -17,7 +17,7 @@ import org.bukkit.entity.Player;
  * dependency.
  */
 public final class ItemsAdderTitles {
-    private static final Pattern IMAGE = Pattern.compile("%(?:img|ia)_([a-zA-Z0-9_:.-]+)%");
+    private static final Pattern IMAGE = Pattern.compile("%(?:img|ia)_([a-zA-Z0-9_./:-]+)%");
     private static final MiniMessage MINI = MiniMessage.miniMessage();
 
     private ItemsAdderTitles() {}

@@ -13,3 +13,6 @@
 - **Взаимного softdepend с LoveBrewing нет (2026-12-17, Soulshale предупреждал о цикле загрузки).** У LoveAdaptation и LoveBrewing `softdepend` указывал друг на друга. Оба моста (`BrewBridge`, `AdaptationBridge` в LoveBrewing) ищут соседа
   `getPlugin(...)` в момент вызова (команда, потребление зелья), а не в `onEnable`, поэтому порядок загрузки им не нужен: у LoveAdaptation `LoveBrewing` из `softdepend` убран, у LoveBrewing `LoveAdaptation` оставлен.
   Любая новая связь с соседом рефлексией - только лениво, и в `softdepend` не писать плагин, который уже ссылается на нас. Остальные цепочки из лога («Circular dependency» у пяти плагинов) этим не доказаны: нужна точная строка из лога.
+
+- **Token patterns must accept every character the content module allows in an image name (2026-12-25).** The title matcher excluded `/`, so `%img_pack:menus/background%` was never resolved
+  although `OwnContent` and LoveCore accept it. Keep every `%img_…%` pattern equal to `OwnContent.TOKEN`.
