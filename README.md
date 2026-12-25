@@ -164,7 +164,7 @@ adaptations:
 
 ### Обязательные
 
-- **Paper 1.21** — базовый Minecraft сервер
+- **Paper 26.3+** — базовый Minecraft сервер
 
 ### Мягкие зависимости
 
@@ -179,7 +179,7 @@ adaptations:
 mvn package
 ```
 
-Java 21, Paper 1.21. База данных: SQLite.
+Java 25, Paper 26.3+. База данных: SQLite.
 
 ## Структура данных
 
