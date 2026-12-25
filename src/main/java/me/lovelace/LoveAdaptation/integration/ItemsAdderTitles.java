@@ -88,6 +88,10 @@ public final class ItemsAdderTitles {
     }
 
     private static String resolve(Player viewer, String token) {
+        if (OwnContent.active()) {
+            String own = OwnContent.glyphs(token);
+            return own.equals(token) ? null : own;
+        }
         var itemsAdder = Bukkit.getPluginManager().getPlugin("ItemsAdder");
         if (itemsAdder == null || !itemsAdder.isEnabled()) return null;
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
