@@ -16,3 +16,5 @@
 
 - **Token patterns must accept every character the content module allows in an image name (2026-12-25).** The title matcher excluded `/`, so `%img_pack:menus/background%` was never resolved
   although `OwnContent` and LoveCore accept it. Keep every `%img_…%` pattern equal to `OwnContent.TOKEN`.
+
+- **Мёртвая текстура головы = обычный Стив (2026-12-29).** `HeadTextures.WATER` был хешем из 65 символов. Проверять `love.py heads` (без сети ловит битый base64 и хеш не той длины, с сетью и 404).

@@ -33,7 +33,7 @@ public final class HeadTextures {
      * Текстура головы адаптации «Дельфин» (вода).
      */
     public static final String WATER =
-            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjA3ZGJhMjZmMjliOGEzYjcxYzg1ODhjNzZkNDVmMDdkNmU3ZjQ4YjdiODA4YjUxZTJjNTk0OThhYjljMTQ0ZDYifX19";
+            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWQ3NWVlMDYyMDQxY2I2MWE2NzNmMGZmYzIxNWYyZDRiZTI3ZWQ0NWUwMzk2NjYzNTFiYmJhZjMzMTBlMjEyNiJ9fX0=";
 
     /**
      * Текстура головы адаптации «Адепт огня» (Ад).
