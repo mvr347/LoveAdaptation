@@ -16,3 +16,7 @@
 
 - **Token patterns must accept every character the content module allows in an image name (2026-12-25).** The title matcher excluded `/`, so `%img_pack:menus/background%` was never resolved
   although `OwnContent` and LoveCore accept it. Keep every `%img_…%` pattern equal to `OwnContent.TOKEN`.
+
+- **Мёртвая текстура головы = обычный Стив (2026-12-29).** `HeadTextures.WATER` был хешем из 65 символов. Проверять `love.py heads` (без сети ловит битый base64 и хеш не той длины, с сетью и 404).
+
+- **Хеш правильной длины всё равно может не существовать (2026-12-29).** textures.minecraft.net отвечал 404 ещё на ~80 значений, и в игре это голова Стива. Новую текстуру брать только после `love.py heads` с сетью (каждая должна отвечать 200); старый yml на живом сервере перекрывает значение из jar и правится отдельно.
